@@ -31,5 +31,8 @@
       <ion-text *ngIf="perimetro !== null">
         <h2>Perímetro: {{ perimetro | number:'1.2-2' }}</h2>
       </ion-text>
+      <ion-text color="danger" *ngIf="mensajeError !== ''">
+        <p>{{ mensajeError }}</p>
+      </ion-text>
     </ion-card-content>
   </ion-card>

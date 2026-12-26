@@ -40,6 +40,7 @@ export class TrianguloComponent {
   lado2: number | null = null;
   lado3: number | null = null;
   perimetro: number | null = null;
+  mensajeError: string = '';
 
   calcularPerimetro(): void {
     if (
@@ -57,8 +58,10 @@ export class TrianguloComponent {
       );
 
       this.perimetro = triangulo.calcularPerimetro();
+      this.mensajeError = '';
     } else {
       this.perimetro = null;
+      this.mensajeError = 'Los lados ingresados no forman un triángulo válido.';
     }
   }
 }
