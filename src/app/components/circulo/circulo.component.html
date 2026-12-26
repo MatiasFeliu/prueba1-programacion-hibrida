@@ -1,0 +1,28 @@
+<ion-card>
+    <ion-card-header>
+      <ion-card-title>Cálculo del perímetro del círculo</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content>
+      <ion-img
+        src="assets/img/circulo.svg"
+        alt="Figura geométrica de un círculo">
+      </ion-img>
+  
+      <ion-item>
+        <ion-label position="floating">Radio del círculo</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="radio">
+        </ion-input>
+      </ion-item>
+  
+      <ion-button expand="block" (click)="calcularPerimetro()">
+        Calcular perímetro
+      </ion-button>
+  
+      <ion-text *ngIf="perimetro !== null">
+        <h2>Perímetro: {{ perimetro | number:'1.2-2' }}</h2>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
