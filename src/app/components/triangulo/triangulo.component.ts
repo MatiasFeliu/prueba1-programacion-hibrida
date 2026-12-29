@@ -35,13 +35,28 @@ import { TrianguloEscaleno } from '../../models/triangulo-escaleno';
     IonText
   ],
 })
+
+/**
+ * Componente encargado de recibir los tres lados
+ * y mostrar el perímetro de un triángulo escaleno.
+ */
 export class TrianguloComponent {
+
+  // Almacenan las medidas ingresadas por el usuario.
   lado1: number | null = null;
   lado2: number | null = null;
   lado3: number | null = null;
+
+  // Guarda el resultado del cálculo del perímetro.
   perimetro: number | null = null;
+
+  // Almacena el mensaje cuando las medidas no son válidas.
   mensajeError: string = '';
 
+  /**
+   * Valida las medidas ingresadas y comprueba que cumplan
+   * la desigualdad triangular antes de calcular el perímetro.
+   */
   calcularPerimetro(): void {
     if (
       this.lado1 !== null && this.lado1 > 0 &&
@@ -57,9 +72,11 @@ export class TrianguloComponent {
         this.lado3
       );
 
+      // Calcula el perímetro y limpia cualquier mensaje de error anterior.
       this.perimetro = triangulo.calcularPerimetro();
       this.mensajeError = '';
     } else {
+      // Limpia el resultado y muestra un mensaje si las medidas no son válidas.
       this.perimetro = null;
       this.mensajeError = 'Los lados ingresados no forman un triángulo válido.';
     }

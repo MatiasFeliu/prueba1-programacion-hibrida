@@ -36,6 +36,13 @@ import { TrianguloComponent } from '../components/triangulo/triangulo.component'
     TrianguloComponent
   ],
 })
+
+/**
+ * Página principal de la aplicación.
+ * Permite seleccionar la figura geométrica que se desea calcular.
+ */
 export class HomePage {
+
+  // Almacena la figura seleccionada por el usuario.
   figuraSeleccionada: string = '';
 }
